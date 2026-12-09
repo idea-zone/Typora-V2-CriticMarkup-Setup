@@ -1,0 +1,23 @@
+{
+  "id": "bug320.criticmarkup-probe",
+  "name": "CriticMarkup Host Probe",
+  "version": "1.0.18",
+  "permissions": { "document": "read" },
+  "main": "source-check.js",
+  "contributes": {
+    "commands": [
+      { "id": "check-selection", "title": "核对夹具选区字段", "category": "CriticMarkup Probe" },
+      { "id": "check-markdown", "title": "核对夹具 Worker 源码", "category": "CriticMarkup Probe" },
+      { "id": "storage-seed", "title": "写入并回读合成备份", "category": "CriticMarkup Probe" },
+      { "id": "storage-verify", "title": "复读合成备份", "category": "CriticMarkup Probe" },
+      { "id": "storage-clear", "title": "清理合成备份", "category": "CriticMarkup Probe" },
+      { "id": "storage-persist-seed", "title": "写入单份持久性夹具", "category": "CriticMarkup Probe" },
+      { "id": "storage-persist-verify", "title": "复读单份持久性夹具", "category": "CriticMarkup Probe" },
+      { "id": "storage-persist-clear", "title": "清理单份持久性夹具", "category": "CriticMarkup Probe" }
+    ],
+    "detailViews": [
+      { "id": "probe", "title": "CriticMarkup Probe", "entry": "diagnostics/check.html", "retainWhenHidden": false },
+      { "id": "review-test", "title": "CriticMarkup 验收", "entry": "review-check/index.html", "retainWhenHidden": false }
+    ]
+  }
+}

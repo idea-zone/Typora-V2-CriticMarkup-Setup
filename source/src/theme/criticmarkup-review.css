@@ -1,0 +1,142 @@
+/* Optional Typora V2 user.css rules for the native Review Marks editor. */
+#write.wb-editor-page:not(.ty-source-mode) {
+  counter-reset: criticmarkup-review;
+}
+
+#write.wb-editor-page :is(.md-critic-addition, .md-critic-deletion, .md-critic-highlight):not(.md-expand, .md-expand *) {
+  color: var(--color-text, inherit);
+  background-color: color-mix(in srgb, var(--criticmarkup-tint) 23%, transparent);
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+}
+
+#write.wb-editor-page .md-critic-addition { --criticmarkup-tint: #48ad71; }
+#write.wb-editor-page .md-critic-deletion { --criticmarkup-tint: #e36570; }
+#write.wb-editor-page .md-critic-highlight { --criticmarkup-tint: #e5b643; }
+#write.wb-editor-page :is(.md-critic-substitution, .md-critic-comment) { --criticmarkup-tint: #579bd8; }
+
+/* Keep the number and both versions of the text in the same visual group. */
+#write.wb-editor-page .md-critic-substitution:not(.md-expand, .md-expand *, :has(.md-expand)) {
+  background-color: color-mix(in srgb, var(--criticmarkup-tint) 16%, transparent);
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+}
+
+/* The original and revised text inside a replacement share its outer number. */
+#write.wb-editor-page:not(.ty-source-mode) .md-critic:not(.md-critic *) {
+  counter-increment: criticmarkup-review;
+}
+
+#write.wb-editor-page .md-critic:not(.md-critic *, .md-expand, .md-expand *)::before {
+  content: counter(criticmarkup-review);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-inline: 0.1em 0.25em;
+  padding-inline: 0.35em;
+  border-radius: 0.3em;
+  color: var(--color-text, CanvasText);
+  background-color: color-mix(in srgb, var(--criticmarkup-tint) 35%, var(--color-bg, Canvas));
+  font: 600 0.72em/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  user-select: none;
+}
+
+/* Keep the comment text available to assistive technology and native editing. */
+#write.wb-editor-page .md-critic-comment:not(.md-expand, .md-expand *) {
+  background-color: color-mix(in srgb, var(--criticmarkup-tint) 20%, transparent);
+  color: var(--color-text, inherit);
+  padding: 0.08em 0.25em;
+}
+
+#write.wb-editor-page .md-critic-comment:not(.md-critic *, .md-expand, .md-expand *)::before {
+  content: counter(criticmarkup-review) " 💬";
+  margin-inline: 0;
+}
+
+/* A run of adjacent comments uses the number of its highlight or first comment. */
+#write.wb-editor-page:not(.ty-source-mode) :where(:is(.md-critic-highlight, .md-critic-comment):not(del.md-del *)) + .md-critic-comment:not(.md-critic *) {
+  counter-increment: none;
+}
+
+#write.wb-editor-page :where(:is(.md-critic-highlight, .md-critic-comment):not(del.md-del *)) + .md-critic-comment:not(.md-critic *, .md-expand, .md-expand *)::before {
+  content: "💬";
+}
+
+#write.wb-editor-page .md-critic-comment:not(:hover, .md-expand, .md-expand *) > .md-plain {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#write.wb-editor-page .md-critic-comment:hover:not(.md-expand, .md-expand *) > .md-plain {
+  margin-inline-start: 0.28em;
+}
+
+/* Native strikethrough owns the presentation of processed review marks. */
+#write.wb-editor-page del.md-del:not(.md-expand, .md-expand *, :has(.md-expand)) > .md-critic {
+  background: transparent;
+  color: inherit;
+  counter-increment: none;
+  padding: 0;
+  text-decoration: none;
+}
+
+#write.wb-editor-page del.md-del > .md-critic::before {
+  content: none;
+}
+
+#write.wb-editor-page del.md-del:not(.md-expand, .md-expand *, :has(.md-expand)) > .md-critic-comment > .md-plain {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: inherit;
+  margin-inline-start: 0;
+}
+
+@media all { /* CriticMarkup footnote comments */
+  @scope (#write.wb-editor-page:not(.ty-source-mode)) {
+    mark.md-highlight:not(.md-critic, .md-critic *, del.md-del *):has(+ sup.md-footnote[data-footnote-target]) {
+      counter-increment: criticmarkup-review;
+    }
+
+    mark.md-highlight:not(.md-critic, .md-critic *, del.md-del *, .md-expand, .md-expand *):has(+ sup.md-footnote[data-footnote-target])::before {
+      content: counter(criticmarkup-review);
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin-inline: 0.1em 0.25em;
+      padding-inline: 0.35em;
+      border-radius: 0.3em;
+      color: var(--color-text, CanvasText);
+      background-color: color-mix(in srgb, #e5b643 35%, var(--color-bg, Canvas));
+      font: 600 0.72em/1.35 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    /* Keep Typora's native footnote target, hover area and keyboard activation. */
+    mark.md-highlight:not(.md-critic, .md-critic *, del.md-del *) + sup.md-footnote[data-footnote-target]:not(.md-expand, .md-expand *) {
+      background-color: color-mix(in srgb, #579bd8 20%, transparent);
+      vertical-align: middle;
+    }
+
+    mark.md-highlight:not(.md-critic, .md-critic *, del.md-del *) + sup.md-footnote[data-footnote-target]:not(.md-expand, .md-expand *) > .md-plain {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    mark.md-highlight:not(.md-critic, .md-critic *, del.md-del *) + sup.md-footnote[data-footnote-target]:not(.md-expand, .md-expand *)::after {
+      content: "💬";
+    }
+  }
+}

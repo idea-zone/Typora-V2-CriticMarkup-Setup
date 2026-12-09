@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CriticMarkup V1 探针</title>
+<script src="../__typora/view.js"></script>
+<script src="check.js" type="module"></script>
+<style>body { font: 14px system-ui; padding: 12px } pre { white-space: pre-wrap } button { margin: 4px }</style>
+<h1>CriticMarkup V1 探针</h1>
+<p id="status" role="status">等待文档快照</p>
+<pre id="summary"></pre>
+<section id="fixture" hidden>
+  <h2>专用夹具检查</h2>
+  <pre id="fixture-status"></pre>
+  <div id="targets"></div>
+  <button id="stale" type="button" disabled>试验已保留的段落块</button>
+  <button id="stale-range" type="button" disabled>试验已保留的范围</button>
+  <button id="schedule" type="button" disabled>5 秒后试验旧范围</button>
+  <button id="bridge" type="button">检查详情页消息</button>
+  <p id="result" role="status"></p>
+  <pre id="trace" aria-label="夹具事件时序"></pre>
+</section>
+</html>

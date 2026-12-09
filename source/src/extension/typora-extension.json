@@ -1,0 +1,34 @@
+{
+  "id": "bug320.criticmarkup",
+  "name": "CriticMarkup",
+  "version": "1.2.0",
+  "description": "在审批面板中创建、查找、定位和处理审阅项及批注线程。",
+  "author": "Bug320",
+  "permissions": { "document": "write" },
+  "main": "main.js",
+  "background": "background.js",
+  "activationEvents": ["onStartupFinished", "onDetailView:review"],
+  "contributes": {
+    "commands": [
+      { "id": "refresh-review-panel", "title": "刷新审阅面板", "category": "CriticMarkup" }
+    ],
+    "configuration": {
+      "properties": {
+        "commentAuthor": { "type": "string", "title": "默认评论人", "default": "审阅人" },
+        "commentType": { "type": "string", "title": "默认评论类型", "default": "NOTE" },
+        "commentTime": { "type": "boolean", "title": "插入评论时间", "description": "新批注和回复写入本地时间，采用「批注时间格式（非当天）」。默认 yyyyMMdd HH:mm。", "default": true },
+        "commentDateTimeFormat": { "type": "string", "title": "批注时间格式（非当天）", "description": "用于审阅和审批的非当天显示，也用于插入时间。写入格式需包含 yyyy、MM、dd、HH、mm，可选 ss，例如 yyyy-MM-dd HH:mm。", "default": "yyyyMMdd HH:mm" },
+        "commentTodayTimeFormat": { "type": "string", "title": "批注时间格式（当天）", "description": "适用于审阅和审批中的批注与回复，按本地时间显示。可用 HH、mm、ss，例如 HH:mm:ss。", "default": "HH:mm" },
+        "resolutionMode": { "type": "string", "title": "修订的接受与拒绝效果", "description": "适用于增强审阅和审批。修改：移除决定舍弃的文字。标记：保留舍弃的文字并标为已处理。", "enum": ["modify", "mark"], "enumLabels": ["修改", "标记"], "default": "modify" },
+        "autoOpenPanel": { "type": "boolean", "title": "启动时自动打开侧栏", "default": false },
+        "enhancedRenderingEnabled": { "type": "boolean", "title": "启用渲染增强", "description": "需运行 Windows 样式同步程序。保存后切回 Typora 编辑器生效。", "default": true },
+        "footnoteCommentsEnabled": { "type": "boolean", "title": "识别高亮脚注为批注", "description": "将紧跟在 Markdown 高亮后的脚注识别为只读批注。开启渲染增强并运行样式同步时，正文中的高亮和脚注共用一个编号。", "default": true },
+        "nativeReviewEnhancementEnabled": { "type": "boolean", "title": "增强官方审阅页", "description": "仅在已安装兼容的 Windows 宿主适配时生效。关闭后使用原生审阅，插件审批页可继续使用。", "default": true },
+        "experimentalWriteEnabled": { "type": "boolean", "title": "启用实验性选区写入", "description": "开放单条审阅写回和经确认的批量审批。重启扩展后生效。", "default": false }
+      }
+    },
+    "detailViews": [
+      { "id": "review", "title": "审批", "icon": "message-square-diff", "entry": "views/index.html", "retainWhenHidden": false }
+    ]
+  }
+}

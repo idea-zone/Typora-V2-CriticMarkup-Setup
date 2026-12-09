@@ -1,0 +1,178 @@
+/* Typora 2.0.0-beta4 built-in Review tab. Keep all selectors inside the host view. */
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review {
+  color-scheme: light dark;
+  --cm-review-panel: var(--wb-panel-bg, Canvas);
+  --cm-review-text: var(--wb-text, CanvasText);
+  --cm-review-border: color-mix(in srgb, var(--cm-review-text) 20%, var(--cm-review-panel));
+  --cm-review-accent: var(--wb-accent, Highlight);
+  --cm-review-added: light-dark(#2e7345, #91d5a7);
+  --cm-review-removed: light-dark(#a63d3e, #f3a5a5);
+  --cm-review-note: light-dark(#426d9c, #9cc7f4);
+  --cm-review-note-bg: color-mix(in srgb, var(--cm-review-note) 9%, var(--cm-review-panel));
+  --cm-review-note-border: color-mix(in srgb, var(--cm-review-note) 38%, var(--cm-review-panel));
+  --cm-review-highlight: light-dark(#835f0d, #e8c674);
+}
+
+:root[data-appearance="light"] .wb-detail-tab-view[data-detail-tab="review"] .wb-review { color-scheme: light; }
+:root[data-appearance="dark"] .wb-detail-tab-view[data-detail-tab="review"] .wb-review { color-scheme: dark; }
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review > .wb-spelling-header {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review .wb-spelling-summary {
+  flex: 1 1 9em;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--cm-review-text);
+  font-size: 0.93em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review > .wb-spelling-list {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row {
+  --cm-review-tone: var(--cm-review-note);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "kind actions" "text text";
+  align-items: center;
+  gap: 5px 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--cm-review-border);
+  border-inline-start: 3px solid var(--cm-review-tone);
+  border-radius: 7px;
+  background: var(--cm-review-panel);
+  cursor: pointer;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row[data-kind="addition"] { --cm-review-tone: var(--cm-review-added); }
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row[data-kind="deletion"] { --cm-review-tone: var(--cm-review-removed); }
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row[data-kind="highlight"] { --cm-review-tone: var(--cm-review-highlight); }
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--cm-review-accent) 7%, var(--cm-review-panel));
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-kind {
+  grid-area: kind;
+  justify-self: start;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--cm-review-tone);
+  background: color-mix(in srgb, var(--cm-review-tone) 12%, var(--cm-review-panel));
+  font-size: 0.87em;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row > .wb-review-text {
+  grid-area: text;
+  display: block;
+  overflow: visible;
+  color: var(--cm-review-text);
+  font-size: 1em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-text del {
+  color: var(--cm-review-removed);
+  background: color-mix(in srgb, var(--cm-review-removed) 9%, transparent);
+  text-decoration: line-through;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-text ins {
+  color: var(--cm-review-added);
+  background: color-mix(in srgb, var(--cm-review-added) 9%, transparent);
+  text-decoration: underline;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-text mark {
+  color: var(--cm-review-text);
+  background: color-mix(in srgb, var(--cm-review-highlight) 17%, var(--cm-review-panel));
+}
+
+/* Both kinds of comments arrive as plain text from Typora. */
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row[data-kind="comment"] > .wb-review-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row[data-kind="comment"] > .wb-review-kind::before,
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row > .wb-review-comment::before {
+  content: "";
+  flex: none;
+  inline-size: 0.92em;
+  block-size: 0.92em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 40% 76%, 13% 100%, 13% 76%, 0 76%);
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row[data-kind="comment"]:not([data-highlight-comment]) > .wb-review-text,
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row > .wb-review-comment {
+  min-inline-size: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--cm-review-note-border);
+  border-radius: 5px;
+  background: var(--cm-review-note-bg);
+  color: var(--cm-review-text);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row > .wb-review-comment {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-block-start: 1px;
+  padding-inline-start: calc(16px + 0.92em);
+  border-inline-start: 2px solid var(--cm-review-note);
+  font-size: 0.92em;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-row > .wb-review-comment::before {
+  position: absolute;
+  inset-block-start: calc(6px + 0.23em);
+  inset-inline-start: 8px;
+  color: var(--cm-review-note);
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-actions {
+  grid-area: actions;
+  position: static;
+  gap: 4px;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review :is(.wb-review-all, .wb-review-actions > button:not([data-resolution-mode="modify"])) {
+  min-height: 26px;
+  border: 1px solid var(--cm-review-border);
+  border-radius: 6px;
+  background: var(--cm-review-panel);
+  color: var(--cm-review-text);
+  cursor: pointer;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review-actions > button:not([data-resolution-mode="modify"]) {
+  flex: 0 0 26px;
+  inline-size: 26px;
+  opacity: 1;
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review :is(.wb-review-all, .wb-review-actions > button:not([data-resolution-mode="modify"])):hover {
+  background: color-mix(in srgb, var(--cm-review-accent) 12%, var(--cm-review-panel));
+}
+
+.wb-detail-tab-view[data-detail-tab="review"] .wb-review :is(.wb-review-all, .wb-review-actions > button:not([data-resolution-mode="modify"])):focus-visible {
+  outline: 2px solid var(--cm-review-text);
+  outline-offset: 1px;
+}
